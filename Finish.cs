@@ -3,23 +3,27 @@ using UnityEngine.SceneManagement;
 
 public class Finish : MonoBehaviour
 {
-    // Optioneel: de naam van de volgende scene
+    // Naam van de scene die geladen moet worden
     public string nextSceneName;
 
+    // Wordt aangeroepen wanneer iets de trigger collider raakt
     private void OnTriggerEnter(Collider other)
     {
+        // Controleert of het object de Player-tag heeft
         if (other.CompareTag("Player"))
         {
             Debug.Log("Finish bereikt!");
 
-            // Voorbeeld 1: Ga naar de volgende scene
+            // Gaat naar de volgende scene
             if (!string.IsNullOrEmpty(nextSceneName))
             {
                 SceneManager.LoadScene(nextSceneName);
             }
-
-            // Voorbeeld 2: of je kunt hier een win UI aanzetten
-            // winUI.SetActive(true);
+            else
+            {
+                // Error als er geen scene naam is ingevuld
+                Debug.LogError("Next Scene Name is not assigned!");
+            }
         }
     }
 }
